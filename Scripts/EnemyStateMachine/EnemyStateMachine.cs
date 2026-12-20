@@ -19,10 +19,8 @@ public class EnemyStateMachine : StateMachine
     [field: SerializeField] public WeaponDamage weaponDamage { get; private set; }
     [field: SerializeField] public float chaseMoveSpeed { get; private set; }
     [field: SerializeField] public int attackDamage { get; private set; }
-<<<<<<< Updated upstream
     [field: SerializeField] public float knockBack { get; private set; }
-=======
->>>>>>> Stashed changes
+
     public GameObject player { get; set; }
 
     
@@ -37,7 +35,7 @@ public class EnemyStateMachine : StateMachine
         //這樣可以讓我們手動控制角色的位置和旋轉
 
     }
-<<<<<<< Updated upstream
+
 
     private void OnEnable()
     {
@@ -56,19 +54,14 @@ public class EnemyStateMachine : StateMachine
         Debug.Log($"{gameObject.name} took damage!");
     }
 
-=======
->>>>>>> Stashed changes
+
     private void OnDrawGizmosSelected()//選到才會在螢幕顯示Gizmos
     {
         // Only draws when object is selected in hierarchy
         Gizmos.color = Color.red;
         // Draw attack range
         Gizmos.DrawWireSphere(this.transform.position, playerChaseRange);
-<<<<<<< Updated upstream
 
-=======
-   
->>>>>>> Stashed changes
     }
     
 }
