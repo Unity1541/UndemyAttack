@@ -31,15 +31,7 @@ public class EnemyAttackState : EnemyBaseState
     }
     
     Debug.Log("在攻擊狀態");
-
-    public override void OnEnter()
-    {
-       enemyStateMachine.weaponDamage.SetAttack(enemyStateMachine.attackDamage); // 設定攻擊傷害
-       enemyStateMachine.enemyAnimator.CrossFadeInFixedTime(enemyAttack,fadeDuration);
-    }
-    
-    public override void Tick(float deltaTime)
-    {
+         
     }
 
     public override void OnExit()
