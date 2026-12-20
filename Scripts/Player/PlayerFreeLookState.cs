@@ -63,16 +63,6 @@ public class PlayerFreeLookState : PlayerBaseState
         // Update animation
         stateMachine.animator.SetFloat(FreeLookSpeedHash, stateMachine.freeMoveSpeed, smoothDamp, deltaTime);
         HandleRotation(moveDirection, deltaTime);
-        // Rotate character to face movement direction
-        // if (moveDirection.sqrMagnitude > 0.001f)
-        // {
-        //     Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-        //     stateMachine.transform.rotation = Quaternion.Slerp(
-        //         stateMachine.transform.rotation,
-        //         targetRotation,
-        //        8f * deltaTime
-        //     );
-        // }
     }
 
     public override void OnExit()
@@ -128,6 +118,4 @@ public class PlayerFreeLookState : PlayerBaseState
         // Create movement direction relative to camera
         return (forward * input.y + right * input.x).normalized;
     }
-    
-   
 }
