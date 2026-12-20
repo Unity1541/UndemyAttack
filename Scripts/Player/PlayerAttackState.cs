@@ -25,21 +25,15 @@ public class PlayerAttackState : PlayerBaseState
     public override void OnEnter()
     {
         stateMachine.IsInteract = true;
-<<<<<<< Updated upstream
         stateMachine.weaponDamage.SetAttack(attackData.damage,attackData.knockBack);
-=======
         stateMachine.weaponDamage.SetAttack(attackData.damage);
->>>>>>> Stashed changes
         stateMachine.animator.CrossFadeInFixedTime(attackData.attackName, attackData.transitionDampTime);
     }
     public override void Tick(float deltaTime)
     {
         Move(deltaTime);
-<<<<<<< Updated upstream
         float normalizedTime = GetNormalizedTime(stateMachine.animator);
-=======
         float normalizedTime = GetNormalizedTime();
->>>>>>> Stashed changes
 
         if (normalizedTime >= previousFrameTime && normalizedTime < 1)
         {
@@ -88,7 +82,6 @@ public class PlayerAttackState : PlayerBaseState
         //這樣就可以播放第二個攻擊動畫了，等於是attack[1]，也就是Attack2
         //     attackData = stateMachine.attacks[attackIndex];
 
-<<<<<<< Updated upstream
     }
 
     private void TryApplyForce()
@@ -96,7 +89,6 @@ public class PlayerAttackState : PlayerBaseState
         if (alreadyAppliedForce) { return; }
         stateMachine.forceReceiver.AddForce(stateMachine.transform.forward * attackData.force);    
         alreadyAppliedForce = true;
-=======
     }
 
     private void TryApplyForce()
@@ -140,7 +132,6 @@ public class PlayerAttackState : PlayerBaseState
         // rame 1: normalizedTime = 0.1, previousFrameTime = 0
         // Frame 2: normalizedTime = 0.2, previousFrameTime = 0.1
         // Frame 3: normalizedTime = 0.3, previousFrameTime = 0.2
->>>>>>> Stashed changes
     }
 
     
