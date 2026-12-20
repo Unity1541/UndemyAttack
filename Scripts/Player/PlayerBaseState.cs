@@ -16,20 +16,17 @@ public abstract class PlayerBaseState : State
         this.stateMachine = stateMachine;
     }
     //如果你要讓最上層的State也能知道 stateMachine，
-<<<<<<< Updated upstream
-    // 你就得在PlayerBaseState 的 : base(...) 呼叫中傳遞過去。   
-=======
     // 你就得在PlayerBaseState 的 : base(...) 呼叫中傳遞過去。 
 
     protected void Move(float deltaTime)
-    { 
+    {
         MovmentWithGravity(Vector3.zero, deltaTime);
     }
     protected void MovmentWithGravity(Vector3 movement, float deltaTime)//讓人物移動同時考慮重力
     {
         //這個方法是用來處理角色的移動和重力
         //這樣就可以在子類別中使用了
-        stateMachine.characterController.Move((movement + stateMachine.forceReceiver.movmmentY) * deltaTime);
+        stateMachine.characterController.Move((movement + stateMachine.forceReceiver.movementWithForce) * deltaTime);
         //這裡的movement是指角色的移動速度，deltaTime是指每幀的時間
         //這樣就可以讓角色在每幀都能夠移動
     }
@@ -50,5 +47,16 @@ public abstract class PlayerBaseState : State
         }
 
     }
->>>>>>> Stashed changes
+    protected void ReturnLocomotion()
+    {
+        if (stateMachine.targeter.currentTargeter != null)
+        {
+            stateMachine.SwitchState(new PlayerTargetingState(stateMachine));
+
+        }
+        else
+        {
+            stateMachine.SwitchState(new PlayerFreeLookState(stateMachine));
+        }
+    }
 }

@@ -11,6 +11,7 @@ public class PlayerFreeLookState : PlayerBaseState
     //Animator 在執行時，其實是透過編號（int）來存取動畫參數，因此改用把字串變成整數，傳遞比較快
     //這個變數是用來存儲動畫參數的哈希值，這樣可以提高性能，因為使用哈希值比使用字串更快
     //而且打錯字串也沒差，不會影響傳遞
+    private readonly int FreeLookBlenderTreeHash = Animator.StringToHash("Movement");
     private const float smoothDamp = 0.13f;
     public PlayerFreeLookState(PlayerStateMachine stateMachine) : base(stateMachine)
     {
@@ -27,15 +28,18 @@ public class PlayerFreeLookState : PlayerBaseState
     public override void OnEnter()
     {
 
+        stateMachine.IsInteract = stateMachine.animator.GetBool("IsInteract");
         stateMachine.inputReader.targetEvent += OnTargetEnter;
         Debug.Log("Entering PlayerFreeLookState");
+        stateMachine.animator.CrossFadeInFixedTime(FreeLookBlenderTreeHash,0.3f);
     }
 
     public override void Tick(float deltaTime)
     {
         if(stateMachine.inputReader.isAttacking)
         {
-            //如果玩家正在攻擊，就切換到攻擊狀態
+            stateMachine.IsInteract = true;
+            //如果玩家正在攻擊，就切換到攻擊狀態,這邊的參數0表示，第一招攻擊
             Debug.Log("玩家正在攻擊，切換到攻擊狀態");
             stateMachine.SwitchState(new PlayerAttackState(stateMachine,0));
             return;
@@ -50,23 +54,15 @@ public class PlayerFreeLookState : PlayerBaseState
 
         // Get camera-relative movement direction
         Vector3 moveDirection = CalculateCameraRelativeMovement(input);
-        
+
+        // Apply gravity to the movement direction
+        MovmentWithGravity(moveDirection * stateMachine.freeMoveSpeed, deltaTime);
         // Move character
-        stateMachine.characterController.Move(moveDirection * stateMachine.freeMoveSpeed * deltaTime);
+        //移除未考慮重力stateMachine.characterController.Move(moveDirection * stateMachine.freeMoveSpeed * deltaTime);
 
         // Update animation
         stateMachine.animator.SetFloat(FreeLookSpeedHash, stateMachine.freeMoveSpeed, smoothDamp, deltaTime);
         HandleRotation(moveDirection, deltaTime);
-        // Rotate character to face movement direction
-        // if (moveDirection.sqrMagnitude > 0.001f)
-        // {
-        //     Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-        //     stateMachine.transform.rotation = Quaternion.Slerp(
-        //         stateMachine.transform.rotation,
-        //         targetRotation,
-        //        8f * deltaTime
-        //     );
-        // }
     }
 
     public override void OnExit()
@@ -95,7 +91,7 @@ public class PlayerFreeLookState : PlayerBaseState
 
     private void HandleRotation(Vector3 moveDirection, float deltaTime)
     {
-        if (moveDirection.sqrMagnitude > 0.001f)
+        if (moveDirection.sqrMagnitude > 0.001f && !stateMachine.IsInteract)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             stateMachine.transform.rotation = Quaternion.Slerp(
@@ -122,6 +118,4 @@ public class PlayerFreeLookState : PlayerBaseState
         // Create movement direction relative to camera
         return (forward * input.y + right * input.x).normalized;
     }
-    
-   
 }
