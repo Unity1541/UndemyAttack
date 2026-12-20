@@ -29,8 +29,7 @@ public class EnemyIdleState : EnemyBaseState
             return;
         }
          Debug.Log("在閒置狀態");
-        enemyStateMachine.enemyAnimator.SetFloat(enemySpeedHash, 0.1f, animatorDampTime, deltaTime);
-    }
+           }
 
     public override void OnExit()
     {
