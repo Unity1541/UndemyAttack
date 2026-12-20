@@ -1,10 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-<<<<<<< Updated upstream
 using UnityEngine.AI;
-=======
->>>>>>> Stashed changes
 
 public class ForceReceiver : MonoBehaviour
 {
