@@ -6,10 +6,7 @@ using UnityEngine.AI;
 public class EnemyStateMachine : StateMachine
 {
     EnemyIdleState enemyIdleState;
-<<<<<<< Updated upstream
     [field: SerializeField] public Health enemyHealth { get; private set; }
-=======
->>>>>>> Stashed changes
     [field: SerializeField] public Animator enemyAnimator { get; private set; }
     [field: SerializeField] public float playerChaseRange { get; private set; }
     [field: SerializeField] public float enemyAttackRange { get; private set; }
