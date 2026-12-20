@@ -26,7 +26,6 @@ public class PlayerStateMachine : StateMachine
     [field: SerializeField] public WeaponDamage weaponDamage { get; private set; }
     [field: SerializeField] public Targeter targeter { get; private set; }
     [field: SerializeField] public ForceReceiver forceReceiver { get; private set; }
-    [field: SerializeField] public ForceReceiver forceReceiver{ get; private set; }
     [field: SerializeField] public float movementWithTargetSpeed { get; private set; }
     [field: SerializeField] public Attack[] attacks { get; private set; }
     public bool IsInteract;
